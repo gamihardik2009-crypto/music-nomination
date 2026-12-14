@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="wax">
+      <stop offset="0.32" stop-color="#080709"/>
+      <stop offset="0.45" stop-color="#212029"/>
+      <stop offset="0.7" stop-color="#131217"/>
+      <stop offset="0.94" stop-color="#1b191e"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="reflection" x1="0" y1=".7" x2="1" y2=".3">
+      <stop offset=".02" stop-color="#bbb9bf" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#eee9db" stop-opacity=".56"/>
+      <stop offset=".43" stop-color="#aaa8ad" stop-opacity=".11"/>
+      <stop offset=".6" stop-color="#a49fa6" stop-opacity=".1"/>
+      <stop offset=".77" stop-color="#faf2e8" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#a8a4ab" stop-opacity="0"/>
+    </linearGradient>
+    <path id="light" d="M50 50 11 22A48 48 0 0 1 40 3ZM50 50 89 78A48 48 0 0 1 60 97Z"/>
+  </defs>
+  <circle cx="50" cy="50" r="49" fill="url(#wax)" stroke="#09080b" stroke-width="1.5"/>
+  <g fill="none" stroke="#8e8e93" stroke-width="1" opacity=".48">
+    <circle cx="50" cy="50" r="45.5"/>
+    <circle cx="50" cy="50" r="41"/>
+    <circle cx="50" cy="50" r="38" opacity=".6"/>
+    <circle cx="50" cy="50" r="34"/>
+    <circle cx="50" cy="50" r="30.5" opacity=".6"/>
+    <circle cx="50" cy="50" r="27"/>
+    <circle cx="50" cy="50" r="23"/>
+  </g>
+  <use href="#light" fill="url(#reflection)"/>
+  <use href="#light" fill="url(#reflection)" transform="rotate(93 50 50)" opacity=".35"/>
+  <circle cx="50" cy="50" r="18" fill="#ac3747" stroke="#da896b" stroke-width="1.5"/>
+  <path d="M39 42h22M43 58h14" stroke="#ffd796" stroke-width="2"/>
+  <circle cx="50" cy="50" r="4.7" fill="#171116" stroke="#ffdfaa" stroke-width="3"/>
+</svg>

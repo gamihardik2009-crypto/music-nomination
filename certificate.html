@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7a293c">
+  <meta name="description" content="Open your personalized music prescription and listen to the song someone chose for you.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A music prescription for you · Tinsley">
+  <meta property="og:description" content="Good Songs Are Therapy. A listening project by Tinsley.">
+  <meta property="og:image" content="/assets/gsat-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A music prescription. GSAT by Tinsley.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Music Prescription · Good Songs Are Therapy</title>
+  <link rel="icon" href="assets/record.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=5.1">
+  <script src="release.js?v=5" defer></script>
+  <script src="app.js?v=5.1" defer></script>
+</head>
+<body class="certificate-page">
+  <header class="site-header wrap">
+    <a class="wordmark" href="./" aria-label="Good Songs Are Therapy home">
+      <span class="record-mark" aria-hidden="true"></span>
+      <span>Good Songs<br>Are Therapy<span class="wordmark-period">.</span></span>
+    </a>
+    <a class="header-link" href="./">
+      Make a nomination <span aria-hidden="true">&#8594;</span>
+    </a>
+  </header>
+
+  <main class="certificate-layout wrap">
+    <article class="certificate-paper" id="certificate" aria-labelledby="certificate-title" hidden>
+      <header class="certificate-header">
+        <span class="certificate-seal" aria-hidden="true">T</span>
+        <h1 id="certificate-title">Music Prescription</h1>
+        <p class="issued">A song from <span data-artist></span>, issued in jest.</p>
+      </header>
+
+      <div class="certificate-rule" aria-hidden="true"><span></span></div>
+
+      <div class="dedication">
+        <p class="overline">Prescribed to</p>
+        <p class="recipient-name" id="certificate-recipient" dir="auto"></p>
+        <p class="byline" id="therapy-notice">Someone you know suggests trying therapy.</p>
+        <p class="byline" id="sender-byline" hidden>Nominated by <strong id="certificate-sender" dir="auto"></strong></p>
+      </div>
+
+      <div class="certificate-message">
+        <p class="overline" id="area-label">Suggested Area of Improvement</p>
+        <p id="certificate-message" dir="auto"></p>
+      </div>
+
+      <section class="certificate-track" aria-label="Your prescribed song" data-player>
+        <img class="record-disc" src="assets/record.svg" alt="" width="64" height="64">
+        <div class="track-details">
+          <h2 data-track-title></h2>
+          <p data-artist></p>
+        </div>
+        <button class="button listen-button" type="button" data-play aria-describedby="excerpt-description">
+          <span class="play-mark" aria-hidden="true"></span>
+          <span data-play-text data-play-label="Listen to Your Song" data-pause-label="Pause Your Song">Listen to Your Song</span>
+        </button>
+        <div class="timeline">
+          <progress data-progress value="0" max="1" aria-label="Preview progress"></progress>
+          <span data-time aria-hidden="true"></span>
+        </div>
+        <audio preload="metadata"></audio>
+        <p id="excerpt-description" class="visually-hidden"></p>
+        <div class="release-prompt" hidden>
+          <a class="text-link" id="release-link" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-release-label></span><span aria-hidden="true">↗</span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <p id="release-preview" role="status" hidden></p>
+        </div>
+        <p class="visually-hidden" role="status" data-audio-status></p>
+      </section>
+    </article>
+    <div id="certificate-footer" hidden>
+      <p class="disclaimer"><strong>Disclaimer:</strong> For humor, satire, and music promotion only. Not intended as medical or mental health advice. Consider reaching out to a licensed therapist. If you need someone to talk to right now, call or text <strong>988</strong> for free, confidential support.</p>
+    </div>
+
+    <section class="referral-paper empty-state" id="empty-state" aria-labelledby="empty-title" hidden>
+      <span class="monogram-stamp" aria-hidden="true">T</span>
+      <h1 id="empty-title">Nomination not found</h1>
+      <p id="empty-message"></p>
+      <a class="button" href="./">Back to the referral form <span class="button-arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="text-link" href="certificate.html?nomination=sample">View sample certificate <span aria-hidden="true">&#8594;</span></a>
+    </section>
+
+    <noscript><p>Enable JavaScript to open a music prescription.</p></noscript>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>A listening project by <span data-artist></span></p>
+    <button type="button" class="text-link" id="share-song" aria-haspopup="dialog">Share the song <span aria-hidden="true">↗</span></button>
+  </footer>
+
+  <dialog id="song-dialog" aria-labelledby="song-title" aria-describedby="song-caption">
+    <div class="song-panel">
+      <button type="button" id="close-dialog" aria-label="Close" autofocus>×</button>
+      <img src="assets/gsat-story.jpg" width="1080" height="1920" loading="lazy" alt="I’ve been prescribed GSAT by Tinsley. Good Songs Are Therapy.">
+      <div class="song-options">
+        <h2 id="song-title">Share the song</h2>
+        <p id="song-caption">Pass along the music. The campaign link and story card leave out all nomination details.</p>
+        <button class="button" type="button" id="share-public" hidden>Share campaign <span aria-hidden="true">↗</span></button>
+        <button class="button" type="button" id="copy-public"><span data-copy-label>Copy campaign link</span><span class="copy-mark" aria-hidden="true"></span></button>
+        <input aria-label="Campaign link" id="public-url" type="url" readonly hidden>
+        <a class="text-link" href="assets/gsat-story.jpg" download="Tinsley-GSAT.jpg">Save story card <span aria-hidden="true">↓</span></a>
+        <p role="status" class="visually-hidden" id="song-status"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
