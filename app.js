@@ -362,7 +362,7 @@ function renderCertificate(certificate) {
     byId("sender-byline").hidden = hasArea;
     byId("certificate-sender").textContent = nomination.sender ?? "";
     byId("certificate-message").textContent = nomination.area ?? nomination.message;
-    document.title = "Music Prescription · Good Songs Are Therapy";
+    document.title = byId("certificate-title").textContent + " · Good Songs Are Therapy";
     if (id !== "sample") recordAction("certificate_open");
   }
 
