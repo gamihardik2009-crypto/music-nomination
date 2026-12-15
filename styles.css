@@ -596,6 +596,20 @@ button {
   margin-top: 5px;
 }
 
+.download-status:not(:empty) {
+  margin-top: 6px;
+  color: var(--wine-dark);
+  font-size: 14px;
+}
+
+#download-certificate svg {
+  flex: none;
+}
+
+#download-certificate:disabled {
+  cursor: progress;
+}
+
 .share-actions {
   display: flex;
   justify-content: space-between;
@@ -853,7 +867,16 @@ progress::-moz-progress-bar {
 
 #certificate-footer {
   max-width: 840px;
-  margin: 23px auto 0;
+  margin: 20px auto 0;
+}
+
+.certificate-download {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.certificate-download .button {
+  min-width: min(100%, 250px);
 }
 
 #certificate-footer .disclaimer {
@@ -1120,6 +1143,17 @@ progress::-moz-progress-bar {
     padding-inline: 10px;
   }
 
+}
+
+@media (min-width: 516px) and (max-width: 950px) {
+  .delivery-buttons {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #share-nomination[hidden] + #copy-link {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 720px) {

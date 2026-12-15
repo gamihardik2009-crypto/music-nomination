@@ -2,7 +2,7 @@
 
 [Live demo](https://gamihardik2009-crypto.github.io/music-nomination/)
 
-Tinsley’s GSAT campaign pairs a satirical nomination form with a personalized listening certificate. The site uses static HTML, CSS, JavaScript and local assets. The original site is preserved separately in `/home/gami/music-nomination-v4`.
+Tinsley’s GSAT campaign pairs a satirical nomination form with a personalized listening certificate. The site uses static HTML, CSS, JavaScript and local assets. The version before PDF downloads is preserved separately in `/home/gami/music-nomination-v5`.
 
 ## Local preview
 
@@ -29,6 +29,12 @@ The complete URL, including the fragment beginning with `#note=`, carries the na
 
 **Share the song** shares the general campaign homepage and offers a 1080 × 1920 JPEG download. Both omit personal nomination details.
 
+## Certificate PDF
+
+Select **Download PDF** after generating a nomination or **Download certificate (PDF)** below the shared certificate. Both save a single landscape A4 page with the nomination, song credit and disclaimer. The audio player stays on the website. Anyone with the PDF can read the nomination.
+
+The browser loads `certificate-pdf.js`, the PDF library, the paper artwork and print fonts on demand. The nomination stays on the device during export. Serve the site over HTTP or HTTPS so the browser can load the module and its assets. When editing the certificate wording, check the text in `certificate-pdf.js` alongside `certificate.html`.
+
 ## Preparing the release
 
 The current recording is the instrumental placeholder “Room for the Light” by the fictional June Vesper. Replace it before publishing. Use `release.js` to configure both players.
@@ -47,8 +53,10 @@ For cross-device sharing, publish the active site on a reachable HTTPS host. Rep
 
 ## Optional measurement
 
-The document emits `gsat:action` events with only an action, page and release phase. These cover generation, editing, copying, successful share API calls, certificate opens, playback starts and finishes, release clicks and story downloads. No analytics provider is installed and no event data is transmitted. Avoid sending URLs, nomination IDs or user-entered data to a provider. Actual saves and streams require platform reporting.
+The document emits `gsat:action` events with only an action, page and release phase. These cover generation, editing, copying, successful share API calls, certificate opens, playback starts and finishes, release clicks, story downloads and certificate download requests. No analytics provider is installed and no event data is transmitted. Avoid sending URLs, nomination IDs or user-entered data to a provider. Actual saves and streams require platform reporting.
 
 ## Credits
 
 The ruled fields and ornamental border drew on the [original design references](https://www.pinterest.com/withloveolivia/gsat-web-buildout/). The earlier vinyl photograph is by [Dan Cristian Pădureț](https://www.pexels.com/photo/center-hole-on-a-vinyl-record-10012893/). Local font licenses are in `assets/fonts/`.
+
+PDF downloads use the standalone browser build of [PDFKit 0.21.0](https://www.npmjs.com/package/pdfkit/v/0.21.0), minified with Terser. Its MIT license is in `assets/vendor/pdfkit-LICENSE.txt`. The TrueType files in `assets/fonts/pdf/` were converted from the site's web fonts. GSAT Mono is the converted IBM Plex Mono Medium font and is covered by `assets/fonts/ibmplexmono-OFL.txt`.

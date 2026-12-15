@@ -243,6 +243,38 @@ function showFullLink(visible) {
   byId("share-url").hidden = !visible;
 }
 
+function setCertificateDownload(nomination) {
+  const button = byId("download-certificate");
+  const status = byId("download-status");
+  status.textContent = "";
+  button.disabled = !nomination;
+  button.onclick = nomination ? download : null;
+
+  async function download() {
+    button.disabled = true;
+    status.textContent = "Preparing PDF…";
+    try {
+      const { createCertificatePdf } = await import("./certificate-pdf.js?v=6");
+      const pdf = await createCertificatePdf(nomination, release, document.querySelector(".disclaimer").textContent);
+      // A different nomination may have replaced this one while the files loaded.
+      if (button.onclick !== download) return;
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(pdf);
+      link.download = "GSAT-certificate.pdf";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      status.textContent = "";
+      recordAction("certificate_download");
+    } catch {
+      if (button.onclick === download) status.textContent = "Couldn’t create the PDF. Please try again.";
+    } finally {
+      if (button.onclick === download) button.disabled = false;
+    }
+  }
+}
+
 function initializeForm(form) {
   const { recipient, area } = form.elements;
   const fields = [recipient, area];
@@ -311,6 +343,7 @@ function initializeForm(form) {
 
     linkField.value = createNominationLink(nomination);
     openCertificate.href = linkField.value;
+    setCertificateDownload(nomination);
     byId("share-recipient").textContent = nomination.recipient;
     byId("share-recipient").classList.toggle("long-name", nomination.recipient.length > 20);
     byId("share-area").textContent = nomination.area;
@@ -327,6 +360,7 @@ function initializeForm(form) {
     resetShare();
     linkField.value = "";
     openCertificate.removeAttribute("href");
+    setCertificateDownload(null);
     byId("share-recipient").textContent = "";
     byId("share-area").textContent = "";
     shareView.hidden = true;
@@ -367,6 +401,7 @@ function renderCertificate(certificate) {
   }
 
   certificate.hidden = !nomination;
+  setCertificateDownload(nomination);
   byId("certificate-footer").hidden = !nomination;
   emptyState.hidden = Boolean(nomination);
 }
