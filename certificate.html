@@ -16,15 +16,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>You’ve Been Nominated for Therapy · Good Songs Are Therapy</title>
   <link rel="icon" href="assets/record.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5.2">
+  <link rel="stylesheet" href="styles.css?v=5.3">
   <script src="release.js?v=5" defer></script>
   <script src="app.js?v=5.2" defer></script>
 </head>
 <body class="certificate-page">
   <header class="site-header wrap">
-    <a class="wordmark" href="./" aria-label="Good Songs Are Therapy home">
+    <a class="wordmark" href="./">
       <span class="record-mark" aria-hidden="true"></span>
-      <span>Good Songs<br>Are Therapy<span class="wordmark-period">.</span></span>
+      <span><span data-track-title>GSAT</span> <span class="wordmark-credit">by <span data-artist>Tinsley</span></span></span>
+      <span class="visually-hidden">home</span>
     </a>
     <a class="header-link" href="./">
       Make a nomination <span aria-hidden="true">&#8594;</span>
@@ -36,10 +37,13 @@
       <header class="certificate-header">
         <span class="certificate-seal" aria-hidden="true">T</span>
         <h1 id="certificate-title">You’ve Been Nominated for Therapy</h1>
-        <p class="issued">A song from <span data-artist></span>, issued in jest.</p>
       </header>
 
-      <div class="certificate-rule" aria-hidden="true"><span></span></div>
+      <svg class="certificate-rule" viewBox="0 0 336 12" aria-hidden="true">
+        <path d="M0 6H154 M182 6H336" fill="none" stroke="#af905a" stroke-width=".85"/>
+        <path d="M163 6L168 1L173 6L168 11Z" fill="none" stroke="#9d733c" stroke-width="1.1"/>
+        <path d="M166 6L168 4L170 6L168 8Z" fill="#9f7842"/>
+      </svg>
 
       <div class="dedication">
         <p class="overline">Recommended to</p>
@@ -61,7 +65,7 @@
         </div>
         <button class="button listen-button" type="button" data-play aria-describedby="excerpt-description">
           <span class="play-mark" aria-hidden="true"></span>
-          <span data-play-text data-play-label="Listen to Your Song" data-pause-label="Pause Your Song">Listen to Your Song</span>
+          <span data-play-text data-play-label="Listen to the Song That Inspired This" data-pause-label="Pause Your Song">Listen to the Song That Inspired This</span>
         </button>
         <div class="timeline">
           <progress data-progress value="0" max="1" aria-label="Preview progress"></progress>
